@@ -27,13 +27,6 @@ struct ExplorerResult{
 }
 
 //MARK: Lichess Service
-    //Need to generate a personal token from Lichess at:
-    //lichess.org/account/oauth/token
-//From Lichess for allowing users to generate token access, will be implemented later:
-//https://lichess.org/account/oauth/token/create?scopes[]=challenge:write&scopes[]=puzzle:read&description=Prefilled+token+example
-
-
-
 struct LichessService{
     
     //Need to generate a token from Lichess to access database

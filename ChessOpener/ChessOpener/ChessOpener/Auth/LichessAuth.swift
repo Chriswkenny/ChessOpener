@@ -55,8 +55,10 @@ final class LichessAuth{
             let response = try await exchange(code: code, verifier: verifier)
            print("5")
             try Keychain.save(response.accessToken)
+            print("6a")
+            //print(response.accessToken)
             user = try await fetchAccount(token: response.accessToken)
-            print("6")
+            print("6b")
         } catch let error as ASWebAuthenticationSessionError where error.code == .canceledLogin{ //AuthenticationServices
             
         }catch{
@@ -95,16 +97,20 @@ final class LichessAuth{
         base64URL(Data(SHA256.hash(data: Data(verifier.utf8))))
     }
     
-
+//MARK: I THINK THE ERROR IS IN FETCHACCOUNT
 //MARK: private functions
     //fetch account function, set to authorize user
     private func fetchAccount(token: String) async throws -> LichessUser{
-        var request = URLRequest(url: URL(string: "\(AuthConfig.host)/api/acount")!)
+        var request = URLRequest(url: URL(string: "\(AuthConfig.host)/api/account")!)
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         let (data, response) = try await URLSession.shared.data(for: request)
+        //response currently returns a 404 (tested with print statement)
         //error handling, example from lichess-org/api-demo
         if let http = response as? HTTPURLResponse{
             if http.statusCode == 401 {throw AuthError.unauthorized}
+            if http.statusCode == 404 {
+                throw AuthError.badURL
+            }
             if http.statusCode != 200 {throw AuthError.missingCode}
         }
         return try JSONDecoder().decode(LichessUser.self, from: data)

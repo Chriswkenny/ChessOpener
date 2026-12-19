@@ -15,7 +15,7 @@ enum Keychain{
     private static let account = "accessToken"
     
     private static var baseQuery: [String: Any]{
-        [kSecClass as String:
+            [kSecClass as String:
             kSecClassGenericPassword,
             kSecAttrService as String: service,
             kSecAttrAccount as String: account]

@@ -13,9 +13,15 @@ struct HomeView: View{
     var body: some View{
         NavigationStack{
             VStack(spacing: 10){
-                Text("Signed in as \(user.username)")
+                Text("Signed in as \(user.username)!")
+                    .bold()
+                    .padding()
                 NavigationLink("New Game!") { ChessGameView() }
+                Spacer()
                 Button("Sign Out"){
+                    #if DEBUG
+                    print("Button pressed")
+                    #endif
                     Task{
                         await auth.signOut() }
                 }
@@ -24,3 +30,4 @@ struct HomeView: View{
         }
     }
 }
+
