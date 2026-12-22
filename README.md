@@ -12,6 +12,11 @@ The computer responds to user moves utilizing the Lichess opening explorer tool,
 most popular responses in the respective opening line. The responses are currently based on the four most popular options (due to variations
 in all chess opening lines), using Long Algebraic Notation (LAN) for displaying that selected move to the chessboard.
 
+Stockfish files are too large to include in Github, can be downloaded from: 
+https://tests.stockfishchess.org/api/nn/nn-1111cefa1111.nnue
+https://tests.stockfishchess.org/api/nn/nn-37f18f62d772.nnue
+
+
 # Structure
 Utilizes the MVVM model:
 
